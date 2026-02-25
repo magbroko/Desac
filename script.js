@@ -204,6 +204,58 @@
     initCaseStudyMetrics();
 
     // =========================================================================
+    // Geographic Presence - Tabs and KPI counters
+    // =========================================================================
+    function initPresenceTabs() {
+        const tabs = document.querySelectorAll('.presence-tab');
+        const panels = document.querySelectorAll('.presence-panel');
+        if (!tabs.length || !panels.length) return;
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', function () {
+                const region = this.getAttribute('data-region');
+                tabs.forEach((t) => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                panels.forEach((p) => {
+                    p.classList.remove('active');
+                    p.hidden = true;
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+                const panel = document.getElementById(this.getAttribute('aria-controls'));
+                if (panel) {
+                    panel.classList.add('active');
+                    panel.hidden = false;
+                }
+            });
+        });
+    }
+
+    function initPresenceKpis() {
+        const kpis = document.querySelectorAll('.presence-kpi-value[data-target]');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.getAttribute('data-target'), 10);
+                        const suffix = el.getAttribute('data-suffix') || '';
+                        animateValue(el, 0, target, 1400, suffix);
+                        observer.unobserve(el);
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+        kpis.forEach((k) => observer.observe(k));
+    }
+
+    initPresenceTabs();
+    initPresenceKpis();
+
+    // =========================================================================
     // Strategic Position - Scroll-triggered animations
     // =========================================================================
     function initPositioningAnimations() {

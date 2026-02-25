@@ -264,75 +264,147 @@
         </div>
     </section>
 
-    <!-- Geographic Presence -->
-    <section id="presence" class="section section-presence py-5">
-        <div class="container">
-            <div class="section-header mb-5" style="max-width: 600px;">
-                <span class="section-eyebrow d-block small text-uppercase fw-semibold letter-spacing mb-2">Geographic Presence</span>
-                <h2 class="section-title display-5 fw-normal">A Cross-Border Energy Infrastructure Enabler</h2>
+    <!-- Geographic Presence - Premium Immersive Section -->
+    <section id="presence" class="section section-presence" aria-labelledby="presence-heading">
+        <div class="presence-wrapper">
+            <!-- Map as full-width background / hero -->
+            <div class="presence-map-area">
+                <div class="presence-map-overlay" aria-hidden="true"></div>
+                <div class="presence-map-inner">
+                    <svg class="map-svg" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="mapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#c9a227"/>
+                                <stop offset="100%" stop-color="#8b6914"/>
+                            </linearGradient>
+                            <linearGradient id="mapBgPresence" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0f1e32"/>
+                                <stop offset="50%" stop-color="#152a45"/>
+                                <stop offset="100%" stop-color="#0f1e32"/>
+                            </linearGradient>
+                            <linearGradient id="oceanGradPresence" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(201,162,39,0.06)"/>
+                                <stop offset="50%" stop-color="rgba(201,162,39,0.12)"/>
+                                <stop offset="100%" stop-color="rgba(201,162,39,0.06)"/>
+                            </linearGradient>
+                            <linearGradient id="landFillPresence" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+                                <stop offset="100%" stop-color="rgba(255,255,255,0.06)"/>
+                            </linearGradient>
+                            <filter id="markerGlowPresence" x="-80%" y="-80%" width="260%" height="260%">
+                                <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <filter id="markerShadowPresence">
+                                <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+                            </filter>
+                            <filter id="landShadowPresence">
+                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.2"/>
+                            </filter>
+                        </defs>
+                        <rect width="520" height="340" fill="url(#mapBgPresence)"/>
+                        <g class="map-graticule" stroke="rgba(255,255,255,0.06)" stroke-width="0.5" fill="none">
+                            <line x1="0" y1="68" x2="520" y2="68"/><line x1="0" y1="136" x2="520" y2="136"/><line x1="0" y1="204" x2="520" y2="204"/><line x1="0" y1="272" x2="520" y2="272"/>
+                            <line x1="86" y1="0" x2="86" y2="340"/><line x1="173" y1="0" x2="173" y2="340"/><line x1="260" y1="0" x2="260" y2="340"/><line x1="347" y1="0" x2="347" y2="340"/><line x1="434" y1="0" x2="434" y2="340"/>
+                        </g>
+                        <path class="map-ocean" d="M180 50 L340 50 L360 290 L160 290 Z" fill="url(#oceanGradPresence)"/>
+                        <path class="map-land map-land-uk" filter="url(#landShadowPresence)" d="M165 45 L245 38 L258 58 L252 82 L230 95 L195 88 L172 72 Z" fill="url(#landFillPresence)" stroke="rgba(201,162,39,0.25)" stroke-width="1"/>
+                        <path class="map-land map-land-africa" filter="url(#landShadowPresence)" d="M255 165 L355 158 L375 195 L365 245 L320 268 L265 255 L248 220 Z" fill="url(#landFillPresence)" stroke="rgba(201,162,39,0.25)" stroke-width="1"/>
+                        <path class="map-connection" pathLength="1" d="M228 88 C260 130 268 165 272 200" fill="none" stroke="url(#mapGradient)" stroke-width="5" stroke-linecap="round"/>
+                        <circle class="map-flow-dot" cx="228" cy="88" r="3" fill="#c9a227"/>
+                        <g class="map-marker map-marker-uk" filter="url(#markerShadowPresence)">
+                            <circle class="marker-pulse" cx="228" cy="72" r="48" fill="#c9a227" opacity="0.25"/>
+                            <circle class="marker-pulse" cx="228" cy="72" r="38" fill="#c9a227" opacity="0.35"/>
+                            <circle cx="228" cy="72" r="26" fill="url(#mapGradient)" filter="url(#markerGlowPresence)"/>
+                            <circle cx="228" cy="72" r="8" fill="#fff" opacity="0.9"/>
+                            <text class="map-label map-label-uk" x="228" y="118" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="15" font-weight="600">United Kingdom</text>
+                        </g>
+                        <g class="map-marker map-marker-africa" filter="url(#markerShadowPresence)">
+                            <circle class="marker-pulse" cx="272" cy="218" r="48" fill="#c9a227" opacity="0.25"/>
+                            <circle class="marker-pulse" cx="272" cy="218" r="38" fill="#c9a227" opacity="0.35"/>
+                            <circle cx="272" cy="218" r="26" fill="url(#mapGradient)" filter="url(#markerGlowPresence)"/>
+                            <circle cx="272" cy="218" r="8" fill="#fff" opacity="0.9"/>
+                            <text class="map-label map-label-africa" x="272" y="263" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="15" font-weight="600">West Africa</text>
+                        </g>
+                    </svg>
+                </div>
             </div>
-            <div class="row g-4 g-lg-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="map-container ratio ratio-4x3 rounded overflow-hidden">
-                        <div class="map-visual d-flex align-items-center justify-content-center p-5">
-                            <svg class="map-svg" viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="mapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#8b6914"/>
-                                        <stop offset="100%" stop-color="#6b4513"/>
-                                    </linearGradient>
-                                    <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#f8fafc"/>
-                                        <stop offset="100%" stop-color="#f1f5f9"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="500" height="320" fill="url(#mapBg)"/>
-                                <path class="map-connection" pathLength="1" d="M220 95 Q260 160 280 195" fill="none" stroke="#8b6914" stroke-width="4" stroke-linecap="round"/>
-                                <g class="map-marker map-marker-uk">
-                                    <circle class="marker-pulse" cx="220" cy="75" r="35" fill="#8b6914" opacity="0.5"/>
-                                    <circle class="marker-pulse" cx="220" cy="75" r="28" fill="#8b6914" opacity="0.55"/>
-                                    <circle cx="220" cy="75" r="20" fill="#8b6914"/>
-                                    <text x="220" y="115" text-anchor="middle" fill="#334155" font-size="15" font-weight="600">United Kingdom</text>
-                                </g>
-                                <g class="map-marker map-marker-africa">
-                                    <circle class="marker-pulse" cx="280" cy="210" r="35" fill="#8b6914" opacity="0.5"/>
-                                    <circle class="marker-pulse" cx="280" cy="210" r="28" fill="#8b6914" opacity="0.55"/>
-                                    <circle cx="280" cy="210" r="20" fill="#8b6914"/>
-                                    <text x="280" y="250" text-anchor="middle" fill="#334155" font-size="15" font-weight="600">West Africa</text>
-                                </g>
-                            </svg>
+
+            <!-- Content overlay - glass cards -->
+            <div class="presence-content">
+                <header class="presence-header">
+                    <span class="presence-eyebrow">
+                        <span class="presence-eyebrow-line" aria-hidden="true"></span>
+                        Geographic Presence
+                    </span>
+                    <h2 id="presence-heading" class="presence-title">A Cross-Border Energy Infrastructure Enabler</h2>
+                    <p class="presence-subtitle">Bridging UK engineering excellence with West African operational depth</p>
+                </header>
+
+                <div class="presence-tabs" role="tablist" aria-label="Region selection">
+                    <button type="button" class="presence-tab active" role="tab" aria-selected="true" aria-controls="panel-uk" id="tab-uk" data-region="uk">United Kingdom</button>
+                    <button type="button" class="presence-tab" role="tab" aria-selected="false" aria-controls="panel-africa" id="tab-africa" data-region="africa">West Africa</button>
+                </div>
+
+                <div class="presence-panels">
+                    <div id="panel-uk" class="presence-panel active" role="tabpanel" aria-labelledby="tab-uk">
+                        <div class="presence-glass-card">
+                            <div class="presence-card-header">
+                                <span class="presence-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                                </span>
+                                <h3 class="presence-card-title">United Kingdom</h3>
+                            </div>
+                            <div class="presence-kpis">
+                                <div class="presence-kpi">
+                                    <span class="presence-kpi-value" data-target="5" data-suffix="+">0</span>
+                                    <span class="presence-kpi-label">Strategic Partners</span>
+                                </div>
+                                <div class="presence-kpi-divider" aria-hidden="true"></div>
+                                <div class="presence-kpi">
+                                    <span class="presence-kpi-value" data-target="98" data-suffix="%">0</span>
+                                    <span class="presence-kpi-label">Regulatory Compliance</span>
+                                </div>
+                            </div>
+                            <p class="presence-card-desc">Engineering hub, capital markets access, regulatory compliance, strategic partnerships.</p>
+                            <details class="presence-expand">
+                                <summary>Learn more</summary>
+                                <p>UK operations focus on engineering excellence, capital allocation, and maintaining the highest regulatory standards. Our London presence enables direct access to institutional investors and oil & gas operators.</p>
+                            </details>
+                        </div>
+                    </div>
+                    <div id="panel-africa" class="presence-panel" role="tabpanel" aria-labelledby="tab-africa" hidden>
+                        <div class="presence-glass-card">
+                            <div class="presence-card-header">
+                                <span class="presence-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 40V24l16-12 16 12v16"/><path d="M24 12v28"/></svg>
+                                </span>
+                                <h3 class="presence-card-title">West Africa</h3>
+                            </div>
+                            <div class="presence-kpis">
+                                <div class="presence-kpi">
+                                    <span class="presence-kpi-value" data-target="15" data-suffix="+">0</span>
+                                    <span class="presence-kpi-label">Assets Deployed</span>
+                                </div>
+                                <div class="presence-kpi-divider" aria-hidden="true"></div>
+                                <div class="presence-kpi">
+                                    <span class="presence-kpi-value" data-target="40" data-suffix="%">0</span>
+                                    <span class="presence-kpi-label">Production Improvement</span>
+                                </div>
+                            </div>
+                            <p class="presence-card-desc">Field operations, production systems deployment, marine logistics, asset management.</p>
+                            <details class="presence-expand">
+                                <summary>Learn more</summary>
+                                <p>West African operations span modular production systems, pumping solutions, and marine logistics. Deep regional relationships enable efficient deployment and sustained operational excellence across multiple fields.</p>
+                            </details>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <p class="text-secondary mb-4">We bridge the UK and West Africa energy markets—combining UK engineering standards, regulatory discipline, and capital access with deep West African operational experience and strategic relationships.</p>
-                    <div class="d-flex flex-column gap-3">
-                        <article class="region-card">
-                            <div class="region-card-inner">
-                                <div class="region-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                                </div>
-                                <div class="region-content">
-                                    <h4 class="region-title">United Kingdom</h4>
-                                    <p class="region-stat">5+ Strategic Partners</p>
-                                    <p class="region-desc">Engineering hub, capital markets access, regulatory compliance, strategic partnerships</p>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="region-card">
-                            <div class="region-card-inner">
-                                <div class="region-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 40V24l16-12 16 12v16"/><path d="M24 12v28"/></svg>
-                                </div>
-                                <div class="region-content">
-                                    <h4 class="region-title">West Africa</h4>
-                                    <p class="region-stat">15+ Assets Deployed</p>
-                                    <p class="region-desc">Field operations, production systems deployment, marine logistics, asset management</p>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
+
+                <p class="presence-intro">We bridge the UK and West Africa energy markets—combining UK engineering standards, regulatory discipline, and capital access with deep West African operational experience.</p>
             </div>
         </div>
     </section>
@@ -347,8 +419,8 @@
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-4 col-xl-3">
                     <div class="photo-placeholder">
-                        <div class="photo-placeholder-inner">
-                            <span class="photo-initial">CEO</span>
+                        <img src="assets/CEO.jpeg" alt="Founder & Chief Executive Officer" class="photo-img" width="400" height="533" fetchpriority="low">
+                        <div class="photo-caption">
                             <p class="photo-title">Founder & Chief Executive Officer</p>
                             <div class="photo-accent" aria-hidden="true"></div>
                         </div>
@@ -645,25 +717,71 @@
 
     </main>
     <!-- Footer -->
-    <footer class="footer py-5">
-        <div class="container">
+    <footer class="footer">
+        <div class="footer-accent-bar" aria-hidden="true"></div>
+        <div class="footer-pattern" aria-hidden="true"></div>
+        <div class="container position-relative">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="assets/desac_logo.png" alt="DESAC Energy Nigeria Limited" class="desac-logo-footer mb-3">
+                <div class="footer-col footer-col-brand">
+                    <img src="assets/desac_logo.png" alt="" class="footer-logo" width="44" height="44">
                     <span class="footer-company-name">DESAC Energy Nigeria Limited</span>
                     <p class="footer-tagline">Integrated energy infrastructure and oilfield production systems across the UK and West Africa.</p>
                 </div>
-                <nav class="footer-nav" aria-label="Footer navigation">
-                    <a href="#positioning" class="footer-link">Strategic Position</a>
-                    <a href="#capabilities" class="footer-link">Capabilities</a>
-                    <a href="#presence" class="footer-link">Geographic Presence</a>
-                    <a href="#leadership" class="footer-link">Leadership</a>
-                    <a href="#vision" class="footer-link">Growth Vision</a>
-                    <a href="#contact" class="footer-link">Contact</a>
-                </nav>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <nav class="footer-nav" aria-label="Footer navigation">
+                        <a href="#positioning" class="footer-link">Strategic Position</a>
+                        <a href="#capabilities" class="footer-link">Capabilities</a>
+                        <a href="#presence" class="footer-link">Geographic Presence</a>
+                        <a href="#leadership" class="footer-link">Leadership</a>
+                        <a href="#vision" class="footer-link">Growth Vision</a>
+                        <a href="#contact" class="footer-link">Contact</a>
+                    </nav>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-contact" aria-label="Contact information">
+                        <li>
+                            <span class="footer-contact-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </span>
+                            <a href="mailto:info@desacenergy.com" class="footer-contact-link">info@desacenergy.com</a>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                            </span>
+                            <a href="tel:+2348000000000" class="footer-contact-link">+234 800 000 0000</a>
+                        </li>
+                        <li>
+                            <span class="footer-contact-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </span>
+                            <span class="footer-contact-text">UK & West Africa</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Follow Us</h3>
+                    <div class="footer-social" aria-label="Social media links">
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-copyright">&copy; <span id="year"></span> DESAC Energy Nigeria Limited. All rights reserved.</p>
+                <div class="footer-bottom-inner">
+                    <p class="footer-copyright">&copy; <span id="year"></span> DESAC Energy Nigeria Limited. All rights reserved.</p>
+                    <nav class="footer-legal" aria-label="Legal links">
+                        <a href="#" class="footer-legal-link">Privacy Policy</a>
+                        <a href="#" class="footer-legal-link">Terms of Service</a>
+                        <a href="#" class="footer-legal-link">Sitemap</a>
+                    </nav>
+                </div>
             </div>
         </div>
     </footer>
